@@ -22,7 +22,7 @@ Add a new visual style to `image-prompts/`. Follow the format of the existing on
 If you found a way to make `vibecheck.md` produce better results — more accurate hotspot scoring, better Mermaid diagrams, smarter complexity detection — open a PR with the change and explain what improved.
 
 ### Examples
-Share your `vibecheck-report.html` output (anonymized if needed) or screenshots of generated images. These help others see what the tool does.
+Share your vibecheck report output (anonymized if needed) or screenshots of generated images. These help others see what the tool does.
 
 ## PR Guidelines
 

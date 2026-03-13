@@ -97,13 +97,20 @@ If no API routes found, skip this section.
 
 ## PHASE 7 — GENERATE HTML REPORT
 
-Create a single self-contained HTML file called `vibecheck-report.html` in the project root. NO external dependencies except the Mermaid CDN for diagrams.
+Save the report in a `vibecheck/` directory at the project root. Create the directory if it doesn't exist.
+
+**Filename format:** `YYYY-MM-DDTHH-MM-<scope>.html`
+- Date/time = when the report was generated (local time)
+- Scope = a short slug derived from the user's focus argument, or `full` if no focus was given
+- Examples: `2026-03-01T10-00-chat-api.html`, `2026-03-13T14-30-auth.html`, `2026-03-13T09-15-full.html`
+
+Create a single self-contained HTML file. NO external dependencies except the Mermaid CDN for diagrams.
 
 The HTML must include:
 
 1. **Header** with project name, date, stack detected, overall health score (color-coded)
 2. **Hotspot Table** — the ranked table with color-coded rows (red/yellow/green)
-3. **Architecture Diagram** — embedded Mermaid diagram (use `<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js">`)
+3. **Architecture Diagram** — embedded Mermaid diagram (use `<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js">`). Include a **"Fullscreen"** button that opens the diagram in a full-viewport overlay (fixed position, z-index 9999, dark background, centered diagram, close/Esc to dismiss). Use plain JS — no libraries.
 4. **API Audit** table (if applicable)
 5. **Quick Wins** — top 3-5 actionable items for this week
 6. **Scorecard** — the area-by-area health grid
@@ -116,8 +123,8 @@ The HTML must include:
 - Use system fonts: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
 
 After saving the HTML file, tell the user:
-- The report is saved as `vibecheck-report.html`
-- They can open it with `open vibecheck-report.html` (macOS) or in any browser
+- The report path (e.g. `vibecheck/2026-03-13T14-30-auth.html`)
+- They can open it with `open vibecheck/<filename>.html` (macOS) or in any browser
 - Run vibecheck again in 2-4 weeks to track improvement
 
 ---
@@ -129,4 +136,4 @@ Also output a concise markdown summary directly in chat with:
 - Top 3 hotspots
 - Top 3 quick wins
 
-End with: *"The full visual report is in `vibecheck-report.html`. Want to visualize your codebase? Upload the HTML to Gemini with one of the prompts from the `image-prompts/` folder. Run `/vibecheck` again in a few weeks to track your progress."*
+End with: *"The full visual report is in `vibecheck/<filename>.html`. Want to visualize your codebase? Upload the HTML to Gemini with one of the prompts from the `image-prompts/` folder. Run vibecheck again in a few weeks to track your progress."*
